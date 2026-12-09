@@ -320,16 +320,16 @@ export const cases = [
     who: "Grocery distributor, Clackamas",
     change: "Replaced one mixed compactor with a cardboard baler and a film cage at the dock.",
     results: [
-      { value: "96 tons", label: "of cardboard baled a month" },
-      { value: "31%", label: "lower hauling cost in year one" },
+      { value: "96 tons", label: "Cardboard baled a month" },
+      { value: "31% lower", label: "Hauling cost, first year" },
     ],
   },
   {
     who: "Brewery and taproom, SE Portland",
     change: "Separated glass, shrink wrap and grain bags from the trash, with pickups timed to canning days.",
     results: [
-      { value: "2 to 1", label: "landfill pulls a week" },
-      { value: "4.2 tons", label: "of film recovered last year" },
+      { value: "From 2 to 1", label: "Landfill pulls a week" },
+      { value: "4.2 tons", label: "Film recovered last year" },
     ],
   },
 ];

@@ -209,10 +209,10 @@ details[open] .faq-mark {
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
   [data-reveal] {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(10px);
     transition:
-      opacity 700ms cubic-bezier(0.2, 0.7, 0.2, 1),
-      transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+      opacity 450ms ease-out,
+      transform 450ms ease-out;
     transition-delay: var(--d, 0ms);
   }
   [data-reveal].is-in {
@@ -244,6 +244,18 @@ details[open] .faq-mark {
     opacity: 1;
     transform: none;
   }
+}
+
+/* Printed matter: the scale report sits on the same paper as the ticket. */
+.sheet {
+  --color-ink: #1b1f1d;
+  --color-muted: #555b56;
+  --color-line: #cfccc2;
+  --color-surface: #e1ded4;
+  --color-plate: #1d3a35;
+  --color-no: #a8261b;
+  background: #eceae2;
+  color: var(--color-ink);
 }
 
 /* The belt: last month's material moving past, as on the sort line. */

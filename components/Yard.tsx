@@ -21,7 +21,7 @@ export default function Yard() {
               width={2200}
               height={1467}
               sizes="(min-width: 1024px) 440px, 100vw"
-              className="aspect-[4/3] w-full object-cover"
+              className="aspect-[4/3] w-full object-cover lg:aspect-[5/6]"
             />
 
             <address className="mt-6 not-italic">
@@ -40,7 +40,7 @@ export default function Yard() {
             </address>
           </div>
 
-          <div className="grid gap-10 lg:col-span-6 lg:col-start-7" data-reveal="" style={{ "--d": "120ms" } as React.CSSProperties}>
+          <div className="grid gap-10 lg:col-span-6 lg:col-start-7" data-reveal="">
             <div>
               <h3 className="text-xl font-semibold">Opening hours</h3>
               <table className="mt-3 w-full border-collapse">

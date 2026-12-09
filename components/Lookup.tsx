@@ -74,7 +74,7 @@ export default function Lookup() {
           </p>
         </div>
 
-        <div className="lg:col-span-7" data-reveal="" style={{ "--d": "120ms" } as React.CSSProperties}>
+        <div className="lg:col-span-7" data-reveal="">
           <label htmlFor={inputId} className="font-semibold">
             What do you need to get rid of?
           </label>

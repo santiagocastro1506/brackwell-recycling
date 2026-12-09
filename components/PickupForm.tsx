@@ -87,7 +87,7 @@ export default function PickupForm() {
           </dl>
         </div>
 
-        <div className="lg:col-span-6 lg:col-start-7" data-reveal="" style={{ "--d": "120ms" } as React.CSSProperties}>
+        <div className="lg:col-span-6 lg:col-start-7" data-reveal="">
           {sentFor ? (
             <div className="settle border-l-4 border-hivis bg-steel-soft p-6 md:p-8" role="status">
               <h3 className="text-2xl font-semibold">Request received</h3>

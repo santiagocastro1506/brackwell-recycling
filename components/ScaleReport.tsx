@@ -13,8 +13,7 @@ export default function ScaleReport() {
       <div className="wrap">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end" data-reveal="">
           <div className="lg:col-span-7">
-            <p className="tag text-muted">Scale report · {report.month}</p>
-            <h2 className="display mt-4 text-5xl md:text-6xl">
+            <h2 className="display text-5xl md:text-6xl">
               {number(received)} tons in. {number(sold)} sold. {number(report.residue.tons)} landfilled.
             </h2>
           </div>
@@ -25,7 +24,12 @@ export default function ScaleReport() {
           </p>
         </div>
 
-        <div className="mt-12 overflow-x-auto" data-reveal="">
+        <div className="sheet mt-12 p-5 md:p-10" data-reveal="">
+        <p className="tag flex flex-wrap justify-between gap-x-6 gap-y-1 pb-6 text-muted">
+          <span>Brackwell Recycling · Scale report</span>
+          <span>{report.month}</span>
+        </p>
+        <div className="overflow-x-auto">
           <table className="w-full min-w-[40rem] border-collapse text-left">
             <caption className="sr-only">
               Tons of each material received in {report.month} and where it was sent.
@@ -70,6 +74,7 @@ export default function ScaleReport() {
         <p className="mt-4 text-sm text-muted">
           Weights are net, from certified truck scales, in short tons (2,000 lb). Customers receive the same breakdown for their own account each month.
         </p>
+        </div>
       </div>
     </section>
   );
