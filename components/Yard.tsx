@@ -1,12 +1,13 @@
 import Image from "next/image";
 import { company, fees, hours, yardRules } from "@/data/site";
 
-export default function Yard() {
+export default function Yard({ page = false }: { page?: boolean }) {
+  const H = page ? "h1" : "h2";
   return (
-    <section id="yard" className="pt-28 md:pt-40">
+    <section className={page ? "pt-12 md:pt-20" : "pt-28 md:pt-40"}>
       <div className="wrap">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end" data-reveal="">
-          <h2 className="display text-5xl md:text-6xl lg:col-span-7">The drop-off yard is open to everyone</h2>
+          <H className="display text-5xl md:text-6xl lg:col-span-7">The drop-off yard is open to everyone</H>
           <p className="text-lg leading-relaxed text-muted lg:col-span-5">
             Bring a trunk full of cardboard or a trailer of scrap. You don&rsquo;t need an account,
             and most materials are free to leave.

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import ScaleTicket from "@/components/ScaleTicket";
 import { company } from "@/data/site";
 
@@ -15,7 +16,7 @@ const delay = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
 
 export default function Hero() {
   return (
-    <section id="top" className="overflow-x-clip pt-10 md:pt-16">
+    <section className="overflow-x-clip pt-10 md:pt-16">
       <div className="wrap grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-8">
         <div className="lg:col-span-7">
           <p className="tag fade-up text-muted">
@@ -38,12 +39,12 @@ export default function Hero() {
               the material went, including the part we had to landfill.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <a href="#pickup" className="btn btn-primary">
+              <Link href="/pickup" className="btn btn-primary">
                 Request a pickup
-              </a>
-              <a href="#accepted" className="btn btn-outline">
+              </Link>
+              <Link href="/accepted" className="btn btn-outline">
                 Check what we accept
-              </a>
+              </Link>
             </div>
           </div>
         </div>

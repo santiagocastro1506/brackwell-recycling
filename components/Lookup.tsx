@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useId, useMemo, useState } from "react";
 import { commonSearches, company, materials, verdictLabel, type Material, type Verdict } from "@/data/site";
 
@@ -57,21 +58,29 @@ function Result({ material }: { material: Material }) {
   );
 }
 
-export default function Lookup() {
+export default function Lookup({ page = false }: { page?: boolean }) {
+  const H = page ? "h1" : "h2";
   const [query, setQuery] = useState("Pizza boxes");
   const inputId = useId();
   const results = useMemo(() => search(query), [query]);
   const hasQuery = normalise(query).length >= 2;
 
   return (
-    <section id="accepted" className="pt-24 md:pt-32">
+    <section className={page ? "pt-12 md:pt-20" : "pt-24 md:pt-32"}>
       <div className="wrap grid gap-10 lg:grid-cols-12">
         <div className="lg:col-span-5" data-reveal="">
-          <h2 className="display text-5xl md:text-6xl">Can we take it?</h2>
+          <H className="display text-5xl md:text-6xl">Can we take it?</H>
           <p className="mt-5 max-w-md text-lg leading-relaxed text-muted">
             Most contamination comes from honest guesses. Type what you have and we will tell you
             which container it belongs in, or where else it should go.
           </p>
+          {!page && (
+            <p className="mt-6">
+              <Link href="/accepted" className="more">
+                See the full list <span aria-hidden="true">&rarr;</span>
+              </Link>
+            </p>
+          )}
         </div>
 
         <div className="lg:col-span-7" data-reveal="">

@@ -1,21 +1,23 @@
+import Link from "next/link";
 import { report } from "@/data/site";
 
 const number = (value: number) => value.toLocaleString("en-US");
 
-export default function ScaleReport() {
+export default function ScaleReport({ page = false }: { page?: boolean }) {
+  const H = page ? "h1" : "h2";
   const sold = report.rows.reduce((sum, row) => sum + row.tons, 0);
   const received = sold + report.residue.tons;
   const residueRate = ((report.residue.tons / received) * 100).toFixed(1);
   const largest = Math.max(...report.rows.map((row) => row.tons));
 
   return (
-    <section id="scale-report" className="pt-28 md:pt-40">
+    <section className={page ? "pt-12 md:pt-20" : "pt-28 md:pt-40"}>
       <div className="wrap">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end" data-reveal="">
           <div className="lg:col-span-7">
-            <h2 className="display text-5xl md:text-6xl">
+            <H className="display text-5xl md:text-6xl">
               {number(received)} tons in. {number(sold)} sold. {number(report.residue.tons)} landfilled.
-            </h2>
+            </H>
           </div>
           <p className="text-lg leading-relaxed text-muted lg:col-span-5">
             Every recycler sends something to landfill. Ours was {residueRate}% of what came through
@@ -75,6 +77,13 @@ export default function ScaleReport() {
           Weights are net, from certified truck scales, in short tons (2,000 lb). Customers receive the same breakdown for their own account each month.
         </p>
         </div>
+        {!page && (
+          <p className="mt-10">
+            <Link href="/scale-report" className="more">
+              Earlier months and how we measure <span aria-hidden="true">&rarr;</span>
+            </Link>
+          </p>
+        )}
       </div>
     </section>
   );

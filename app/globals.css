@@ -246,6 +246,22 @@ details[open] .faq-mark {
   }
 }
 
+/* Text link to a deeper page. The arrow moves on hover. */
+.more {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-weight: 600;
+  border-bottom: 2px solid var(--color-hivis);
+  padding-bottom: 0.125rem;
+}
+.more > span {
+  transition: transform 150ms ease;
+}
+.more:hover > span {
+  transform: translateX(4px);
+}
+
 /* Printed matter: the scale report sits on the same paper as the ticket. */
 .sheet {
   --color-ink: #1b1f1d;

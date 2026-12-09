@@ -29,7 +29,8 @@ function FieldError({ id, message }: { id: string; message?: string }) {
   );
 }
 
-export default function PickupForm() {
+export default function PickupForm({ page = false }: { page?: boolean }) {
+  const H = page ? "h1" : "h2";
   const [errors, setErrors] = useState<Errors>({});
   const [sentFor, setSentFor] = useState<string | null>(null);
   const formRef = useRef<HTMLFormElement>(null);
@@ -54,10 +55,10 @@ export default function PickupForm() {
   const describe = (name: keyof Errors) => (errors[name] ? `${name}-error` : undefined);
 
   return (
-    <section id="pickup" className="on-dark mt-28 bg-steel text-ink md:mt-40">
+    <section className={`on-dark bg-steel text-ink ${page ? "" : "mt-28 md:mt-40"}`}>
       <div className="wrap grid gap-12 py-20 md:py-28 lg:grid-cols-12">
         <div className="lg:col-span-5" data-reveal="">
-          <h2 className="display text-5xl md:text-6xl">Request a pickup</h2>
+          <H className="display text-5xl md:text-6xl">Request a pickup</H>
           <p className="mt-5 max-w-md text-lg leading-relaxed text-ink/80">
             Tell us what you have and where. A route planner will call within one working day with
             a container recommendation and a price.

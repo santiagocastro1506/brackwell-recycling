@@ -1,9 +1,10 @@
 import { company, footer, hours, nav } from "@/data/site";
+import Link from "next/link";
 import { Logo } from "./Header";
 
 export default function Footer() {
   return (
-    <footer className="bg-paper pt-16 pb-10">
+    <footer className="mt-28 border-t border-line bg-paper pt-16 pb-10 md:mt-40">
       <div className="wrap">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-4">
@@ -15,15 +16,15 @@ export default function Footer() {
           </div>
 
           <div className="md:col-span-2">
-            <h2 className="tag text-muted">On this page</h2>
+            <h2 className="tag text-muted">Pages</h2>
             <ul className="mt-3 grid gap-2">
               {nav.map((item) => (
                 <li key={item.href}>
-                  <a href={item.href} className="underline-offset-4 hover:underline">{item.label}</a>
+                  <Link href={item.href} className="underline-offset-4 hover:underline">{item.label}</Link>
                 </li>
               ))}
               <li>
-                <a href="#pickup" className="underline-offset-4 hover:underline">Request a pickup</a>
+                <Link href="/pickup" className="underline-offset-4 hover:underline">Request a pickup</Link>
               </li>
             </ul>
           </div>

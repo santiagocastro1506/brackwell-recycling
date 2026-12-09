@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { rollOffs, services } from "@/data/site";
 
 /* Side elevations of the four container sizes, drawn to one scale so the
@@ -61,11 +62,12 @@ function RollOffDiagram() {
   );
 }
 
-export default function Services() {
+export default function Services({ page = false }: { page?: boolean }) {
+  const H = page ? "h1" : "h2";
   return (
-    <section id="services" className="pt-28 md:pt-40">
+    <section className={page ? "pt-12 md:pt-20" : "pt-28 md:pt-40"}>
       <div className="wrap">
-        <h2 className="display max-w-3xl text-5xl md:text-6xl" data-reveal="">Four ways we take material off your hands</h2>
+        <H className="display max-w-3xl text-5xl md:text-6xl" data-reveal="">Four ways we take material off your hands</H>
 
         {/* Roll-offs get the wide slot because choosing a size is the one decision customers get wrong. */}
         <article className="mt-12 border-t-2 border-ink pt-8" data-reveal="">
@@ -106,6 +108,13 @@ export default function Services() {
             </article>
           ))}
         </div>
+        {!page && (
+          <p className="mt-10">
+            <Link href="/services" className="more">
+              Container sizes, prices and terms <span aria-hidden="true">&rarr;</span>
+            </Link>
+          </p>
+        )}
       </div>
     </section>
   );

@@ -1,5 +1,5 @@
 /**
- * All of the page’s content lives here. Components only present it.
+ * All of the site’s content lives here. Components only present it.
  *
  * Brackwell Recycling is a fictional company: the figures, customers, permits
  * and contact details below are invented for a portfolio piece.
@@ -15,10 +15,11 @@ export const company = {
 };
 
 export const nav = [
-  { href: "#accepted", label: "What we accept" },
-  { href: "#services", label: "Services" },
-  { href: "#scale-report", label: "Scale report" },
-  { href: "#yard", label: "Drop-off yard" },
+  { href: "/accepted", label: "What we accept" },
+  { href: "/services", label: "Services" },
+  { href: "/scale-report", label: "Scale report" },
+  { href: "/yard", label: "Drop-off yard" },
+  { href: "/about", label: "About" },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -261,10 +262,10 @@ export const services = [
 
 /** Side elevations drawn to scale in the roll-off diagram. Dimensions in feet. */
 export const rollOffs = [
-  { yards: 10, length: 12, height: 3.5, use: "Garage or small office clear-out" },
-  { yards: 20, length: 22, height: 4.5, use: "Tenant improvement, roofing tear-off" },
-  { yards: 30, length: 22, height: 6, use: "Whole-floor demolition, new build" },
-  { yards: 40, length: 22, height: 8, use: "Bulky, light loads: cardboard, wood, foam" },
+  { yards: 10, length: 12, height: 3.5, use: "Garage or small office clear-out", holds: "About 4 pickup loads", included: "2 tons" },
+  { yards: 20, length: 22, height: 4.5, use: "Tenant improvement, roofing tear-off", holds: "About 8 pickup loads", included: "3 tons" },
+  { yards: 30, length: 22, height: 6, use: "Whole-floor demolition, new build", holds: "About 12 pickup loads", included: "4 tons" },
+  { yards: 40, length: 22, height: 8, use: "Bulky, light loads: cardboard, wood, foam", holds: "About 16 pickup loads", included: "5 tons" },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -412,9 +413,82 @@ export const formServices = ["Scheduled collection", "Roll-off container", "Conf
 
 export const footer = {
   disclaimer:
-    "Brackwell Recycling is a fictional company, created as a design and front-end exercise. The figures, customers, prices and contact details on this page are invented. Photographs are from Unsplash, used under the Unsplash License.",
+    "Brackwell Recycling is a fictional company, created as a design and front-end exercise. The figures, customers, prices and contact details on this site are invented. Photographs are from Unsplash, used under the Unsplash License.",
   credit: {
     label: "Santiago Castro Mouriño",
     href: "https://github.com/santiagocastro1506",
   },
+};
+
+/* ------------------------------------------------------------------ */
+/* Roll-off terms (services page)                                      */
+/* ------------------------------------------------------------------ */
+
+export const rollOffTerms = [
+  "All containers are 8 ft wide and need 60 ft of straight approach for the truck.",
+  "The price includes delivery, pickup, seven days on site and the weight shown. Extra weight is billed per ton from the scale ticket.",
+  "Concrete, dirt and roofing go in a 10 or 20 yard only; a larger box would be over the legal road weight.",
+  "On a street or sidewalk you need a city permit. We can file it for you with two working days’ notice.",
+];
+
+/* ------------------------------------------------------------------ */
+/* Scale report: earlier months and method                             */
+/* ------------------------------------------------------------------ */
+
+export const pastReports = [
+  { month: "September 2026", sold: 4471, residue: 391 },
+  { month: "August 2026", sold: 4718, residue: 422 },
+  { month: "July 2026", sold: 4402, residue: 393 },
+];
+
+export const method = [
+  {
+    title: "Weighed twice",
+    text: "Every truck crosses the scale full and again empty. The difference is the net weight on the ticket, and the tickets for a month add up to the “tons in” figure.",
+  },
+  {
+    title: "Counted when it sells",
+    text: "Material counts as recycled when a mill or reprocessor has bought it and the bill of lading is signed. Bales waiting in the warehouse are not counted yet.",
+  },
+  {
+    title: "Residue is what is left",
+    text: "Residue is everything that went to landfill: contamination pulled off the line and material no buyer would take. We weigh those loads on the same scale.",
+  },
+];
+
+/* ------------------------------------------------------------------ */
+/* Drop-off yard: getting there                                        */
+/* ------------------------------------------------------------------ */
+
+export const directions = [
+  "From I-5, take the Marine Drive exit and head west for two miles. Turn left at Harbor Gate Road; gate 1 is the second entrance on the right.",
+  "Follow the yellow line to the scale house window and tell the attendant what you have. They will point you to the right bay.",
+  "TriMet line 11 stops at Marine Drive and Harbor Gate, a five-minute walk from gate 1. Walk-ins are welcome with whatever you can carry.",
+];
+
+/* ------------------------------------------------------------------ */
+/* About                                                               */
+/* ------------------------------------------------------------------ */
+
+export const about = {
+  story: [
+    "Walt Brackwell started in 1994 with one flatbed and a route of print shops along the river, hauling paper trim to a mill in Longview. His customers kept asking the same thing: where does it actually go? He started handing them a copy of the mill receipt with the invoice.",
+    "Thirty years later the company is run by his daughter and son-in-law, the flatbed has become 21 trucks, and the mill receipt has become the monthly scale report. The idea is the same. If we say something was recycled, there is a weight and a buyer behind it.",
+    "We are not the cheapest hauler in Portland and we don’t try to be. Customers stay because the bins are the right size, the driver shows up on the day we said, and the numbers on the report hold up when their own auditors check them.",
+  ],
+  facts: [
+    { label: "Founded", value: "1994" },
+    { label: "People on the payroll", value: "58" },
+    { label: "Collection trucks", value: "21" },
+    { label: "Business accounts", value: "640" },
+    { label: "Yard and sort building", value: "4.2 acres" },
+    { label: "Service area", value: "Hillsboro to Gresham" },
+  ],
+  timeline: [
+    { year: "1994", text: "First route: paper trim from print shops in Northwest Portland." },
+    { year: "2003", text: "Moved to Harbor Gate Road and installed the first two-ram baler." },
+    { year: "2011", text: "Opened the drop-off yard to the public six days a week." },
+    { year: "2019", text: "Added an optical sorter for plastics and a second truck scale." },
+    { year: "2024", text: "Published the first monthly scale report, residue included." },
+  ],
 };
