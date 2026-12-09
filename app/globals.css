@@ -1,26 +1,432 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * The yard after dark: container paint, sodium-lit steel and the yellow of
+ * hazard striping. The yellow is the only loud colour and is reserved for the
+ * primary action, the stripe and a few data marks.
+ */
+@theme {
+  --font-display: var(--font-big-shoulders), "Arial Narrow", sans-serif;
+  --font-sans: var(--font-plex-sans), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+
+  --color-paper: #0d1412;
+  --color-surface: #161f1c;
+  --color-ink: #e9ede8;
+  --color-muted: #9ba9a3;
+  --color-line: #27332f;
+  --color-steel: #173029;
+  --color-steel-soft: #21433b;
+  --color-plate: #2f6156;
+  --color-plate-soft: #43806f;
+  --color-hivis: #f5b800;
+  --color-hivis-deep: #ffcc33;
+  --color-on-hivis: #15201d;
+
+  --color-yes: #6ed39b;
+  --color-yes-bg: #10291d;
+  --color-special: #f3c463;
+  --color-special-bg: #2e240d;
+  --color-no: #ff9d8f;
+  --color-no-bg: #351814;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+  scroll-padding-top: 7rem;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: var(--color-hivis);
+  color: var(--color-on-hivis);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-hivis);
+  outline-offset: 3px;
+}
+
+/* Headings: condensed and upper-case, like the lettering stencilled on containers. */
+.display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 0.92;
+  letter-spacing: 0.005em;
+}
+
+/* Small labels set in the same face as scale tickets and bale tags. */
+.tag {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+@media (min-width: 768px) {
+  .wrap {
+    padding-inline: 2.5rem;
+  }
+}
+
+/* Hazard striping, used once: along the bottom edge of the header. */
+.stripe {
+  height: 6px;
+  background: repeating-linear-gradient(-45deg, var(--color-hivis) 0 14px, #070b0a 14px 28px);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0 1.25rem;
+  font-weight: 600;
+  white-space: nowrap;
+  border: 2px solid transparent;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    transform 150ms ease,
+    box-shadow 150ms ease;
+}
+.btn:active {
+  transform: none;
+  box-shadow: none;
+}
+.btn-primary {
+  background: var(--color-hivis);
+  color: var(--color-on-hivis);
+}
+/* The button lifts off the page and leaves a hard shadow, like a pressed plate. */
+.btn-primary:hover {
+  background: var(--color-hivis-deep);
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--color-ink);
+}
+.btn-outline {
+  border-color: var(--color-ink);
+  color: var(--color-ink);
+}
+.btn-outline:hover {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.field {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.625rem 0.875rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-muted);
+  color: var(--color-ink);
+  transition: border-color 150ms ease;
+}
+.field:hover {
+  border-color: var(--color-ink);
+}
+.field::placeholder {
+  color: var(--color-muted);
+}
+.field[aria-invalid="true"] {
+  border-color: var(--color-no);
+  box-shadow: inset 0 0 0 1px var(--color-no);
+}
+
+details > summary {
+  list-style: none;
+  cursor: pointer;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+details[open] .faq-mark {
+  transform: rotate(45deg);
+}
+
+/* ------------------------------------------------------------------ */
+/* Motion                                                              */
+/* ------------------------------------------------------------------ */
+
+/* The lookup result slides in once, so a change of answer is noticeable. */
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.settle {
+  animation: settle 220ms ease-out;
+}
+
+/* Headline: each sentence rises from behind its own baseline on load. */
+.rise {
+  display: block;
+  overflow: hidden;
+  padding-top: 0.06em;
+  margin-top: -0.06em;
+}
+.rise > span {
+  display: block;
+  animation: rise 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes rise {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+.fade-up {
+  animation: fade-up 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+
+/* Sections ease in as they enter the viewport. Only hidden when scripting is
+   on, so the page is complete without JavaScript. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(20px);
+    transition:
+      opacity 700ms cubic-bezier(0.2, 0.7, 0.2, 1),
+      transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: var(--d, 0ms);
+  }
+  [data-reveal].is-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Scale report bars fill from the left once the table is on screen. */
+  [data-reveal] .bar {
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 1000ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: var(--d, 0ms);
+  }
+  [data-reveal].is-in .bar {
+    transform: none;
+  }
+
+  /* Roll-off containers are dropped off one after another. */
+  [data-reveal] .box {
+    opacity: 0;
+    transform: translateX(60px);
+    transition:
+      opacity 500ms ease-out,
+      transform 800ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: var(--d, 0ms);
+  }
+  [data-reveal].is-in .box {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* The belt: last month's material moving past, as on the sort line. */
+.belt {
+  overflow: hidden;
+  border-block: 1px solid var(--color-line);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.belt-track {
+  display: flex;
+  width: max-content;
+  animation: belt 60s linear infinite;
+}
+.belt:hover .belt-track {
+  animation-play-state: paused;
+}
+@keyframes belt {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Route line beside the numbered steps: it fills as you read down the list. */
+.route {
+  position: relative;
+  padding-left: 1.5rem;
+}
+.route::before,
+.route::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.25rem;
+  bottom: 0.25rem;
+  width: 2px;
+  background: color-mix(in srgb, var(--color-ink) 18%, transparent);
+}
+.route::after {
+  background: var(--color-hivis);
+  transform-origin: top;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .route::after {
+      animation: route-fill linear both;
+      animation-timeline: view();
+      animation-range: entry 25% cover 75%;
+    }
+  }
+}
+@keyframes route-fill {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* The scale-house printer (hero)                                      */
+/* ------------------------------------------------------------------ */
+
+.printer {
+  width: min(100%, 22rem);
+  margin-inline: auto;
+}
+.printer-slot {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.625rem 0.875rem;
+  background: linear-gradient(#22302c, #18231f);
+  border-bottom: 5px solid #050807;
+  box-shadow: 0 10px 18px -8px rgb(0 0 0 / 0.8);
+}
+.printer-led {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--color-yes);
+  box-shadow: 0 0 8px var(--color-yes);
+}
+.printer[data-phase="print"] .printer-led {
+  background: var(--color-hivis);
+  box-shadow: 0 0 8px var(--color-hivis);
+  animation: blink 260ms steps(2, jump-none) infinite;
+}
+@keyframes blink {
+  to {
+    opacity: 0.25;
+  }
+}
+
+/* The paper comes out of the slot, so everything above the slot is clipped. */
+.printer-feed {
+  overflow: hidden;
+  margin-inline: 0.875rem;
+  height: 28rem;
+}
+.ticket {
+  position: relative;
+  padding: 1.25rem 1.125rem 1.125rem;
+  background: #eceae2;
+  color: #1b1f1d;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  animation: feed 2600ms steps(34, end) both;
+}
+/* Torn edge left by the cutter. */
+.ticket::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 7px;
+  background:
+    linear-gradient(135deg, #eceae2 50%, transparent 50%) 0 0 / 10px 7px repeat-x,
+    linear-gradient(225deg, #eceae2 50%, transparent 50%) 0 0 / 10px 7px repeat-x;
+}
+@keyframes feed {
+  from {
+    transform: translateY(-101%);
+  }
+}
+.ticket[data-torn="true"] {
+  animation: tear 520ms cubic-bezier(0.5, 0, 0.9, 0.4) both;
+}
+@keyframes tear {
+  to {
+    transform: translateY(3rem) rotate(4deg);
+    opacity: 0;
+  }
+}
+.ticket-rule {
+  border: 0;
+  border-top: 1px dashed #8b8f89;
+  margin-block: 0.625rem;
+}
+.ticket-row {
+  display: grid;
+  grid-template-columns: 5.25rem 1fr;
+  gap: 0.5rem;
+}
+.ticket-row > dt {
+  color: #5e645f;
+}
+.ticket-row > dd {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ticket-barcode {
+  height: 2.25rem;
+  background: repeating-linear-gradient(
+    90deg,
+    #1b1f1d 0 2px,
+    transparent 2px 3px,
+    #1b1f1d 3px 4px,
+    transparent 4px 7px,
+    #1b1f1d 7px 10px,
+    transparent 10px 12px,
+    #1b1f1d 12px 13px,
+    transparent 13px 17px
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-delay: 0ms !important;
+  }
+  .belt-track {
+    animation: none;
+  }
 }
