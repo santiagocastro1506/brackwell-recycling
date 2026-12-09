@@ -3,6 +3,7 @@ import { Big_Shoulders, IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import Reveal from "@/components/Reveal";
+import ScrollTop from "@/components/ScrollTop";
 import "./globals.css";
 
 const bigShoulders = Big_Shoulders({
@@ -65,6 +66,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main id="main">{children}</main>
         <Footer />
         <Reveal />
+        <ScrollTop />
       </body>
     </html>
   );
