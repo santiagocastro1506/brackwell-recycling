@@ -32,24 +32,59 @@ function FieldError({ id, message }: { id: string; message?: string }) {
 export default function PickupForm({ page = false }: { page?: boolean }) {
   const H = page ? "h1" : "h2";
   const [errors, setErrors] = useState<Errors>({});
-  const [sentFor, setSentFor] = useState<string | null>(null);
+  const [sent, setSent] = useState<{ business: string; leadId: string } | null>(null);
+  const [sending, setSending] = useState(false);
+  const [failure, setFailure] = useState<string | null>(null);
   const formRef = useRef<HTMLFormElement>(null);
 
-  /* There is no backend behind this demo: a valid form is confirmed on screen. */
-  function onSubmit(event: FormEvent<HTMLFormElement>) {
+  /* The request goes to /api/pickup, which hands it to the n8n workflow that
+     saves it, qualifies it and emails the customer and the team. */
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const data = new FormData(event.currentTarget);
+    const form = event.currentTarget;
+    const data = new FormData(form);
     const found = validate(data);
     setErrors(found);
+    setFailure(null);
 
     const firstInvalid = Object.keys(found)[0];
     if (firstInvalid) {
-      const field = event.currentTarget.querySelector<HTMLElement>(`[name="${firstInvalid}"]`);
-      field?.focus();
+      form.querySelector<HTMLElement>(`[name="${firstInvalid}"]`)?.focus();
       return;
     }
 
-    setSentFor(String(data.get("business")).trim());
+    const field = (name: string) => String(data.get(name) ?? "").trim();
+    setSending(true);
+    try {
+      const response = await fetch("/api/pickup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          business: field("business"),
+          contact: field("contact"),
+          email: field("email"),
+          phone: field("phone"),
+          address: field("address"),
+          materials: data.getAll("materials").map(String),
+          service: field("service"),
+          notes: field("notes"),
+          website: field("website"),
+        }),
+      });
+      const result = await response.json().catch(() => null);
+
+      if (response.ok && result?.ok) {
+        setSent({ business: field("business"), leadId: String(result.leadId ?? "") });
+      } else if (response.status === 429) {
+        setFailure(`We already have several requests from you today. If it is urgent, call dispatch on ${company.phone}.`);
+      } else {
+        setFailure(`Your request was not sent. Try again, or call dispatch on ${company.phone}.`);
+      }
+    } catch {
+      setFailure(`Your request was not sent. Check your connection and try again, or call dispatch on ${company.phone}.`);
+    } finally {
+      setSending(false);
+    }
   }
 
   const describe = (name: keyof Errors) => (errors[name] ? `${name}-error` : undefined);
@@ -89,17 +124,24 @@ export default function PickupForm({ page = false }: { page?: boolean }) {
         </div>
 
         <div className="lg:col-span-6 lg:col-start-7" data-reveal="">
-          {sentFor ? (
+          {sent ? (
             <div className="settle border-l-4 border-hivis bg-steel-soft p-6 md:p-8" role="status">
               <h3 className="text-2xl font-semibold">Request received</h3>
               <p className="mt-3 leading-relaxed text-ink/85">
-                Thanks. We have the details for {sentFor}, and a route planner will call within one
-                working day. If it is urgent, call dispatch on {company.phone}.
+                Thanks. We have the details for {sent.business}, and a route planner will call within
+                one working day. A confirmation is on its way to your inbox. If it is urgent, call
+                dispatch on {company.phone}.
               </p>
+              {sent.leadId && (
+                <p className="mt-4">
+                  <span className="tag text-ink/60">Reference</span>
+                  <span className="mt-1 block font-mono text-lg font-medium">{sent.leadId}</span>
+                </p>
+              )}
               <button
                 type="button"
                 onClick={() => {
-                  setSentFor(null);
+                  setSent(null);
                   formRef.current?.reset();
                 }}
                 className="mt-6 font-semibold underline underline-offset-4"
@@ -171,8 +213,20 @@ export default function PickupForm({ page = false }: { page?: boolean }) {
                 <textarea id="notes" name="notes" rows={3} className="field mt-1.5" placeholder="Dock height, gate codes, how often the current container fills" />
               </div>
 
-              <button type="submit" className="btn btn-primary justify-self-start">
-                Send request
+              {/* Hidden from people and from assistive technology; only scripts fill it in. */}
+              <div className="hidden" aria-hidden="true">
+                <label htmlFor="website">Website</label>
+                <input id="website" name="website" tabIndex={-1} autoComplete="off" />
+              </div>
+
+              {failure && (
+                <p role="alert" className="border-l-4 border-[#ffb4a8] bg-steel-soft p-4 font-medium">
+                  {failure}
+                </p>
+              )}
+
+              <button type="submit" disabled={sending} className="btn btn-primary justify-self-start disabled:cursor-wait disabled:opacity-70">
+                {sending ? "Sending request…" : "Send request"}
               </button>
             </form>
           )}

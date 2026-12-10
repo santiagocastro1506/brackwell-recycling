@@ -19,14 +19,18 @@ Live: https://brackwell-recycling.vercel.app
 | `/scale-report` | One month of tonnage by material and destination, how the figures are measured, and earlier months. Totals and rates are computed from the rows. |
 | `/yard` | Opening hours, fees, rules and directions for the public yard. |
 | `/about` | The company's history, basic facts and two customer cases. |
-| `/pickup` | A request form with validation and specific error messages, and common questions. |
+| `/pickup` | A request form with validation and specific error messages, connected to an automation that saves, qualifies and routes each request. Common questions. |
 
 ## Getting started
 
 ```bash
 npm install
-npm run dev      # http://localhost:3000
+cp .env.example .env.local   # then set PICKUP_WEBHOOK_URL, or leave it empty
+npm run dev                  # http://localhost:3000
 ```
+
+Without `PICKUP_WEBHOOK_URL` the site runs normally and the form reports that
+requests are not being accepted.
 
 ```bash
 npm run build    # production build
@@ -40,11 +44,13 @@ app/
 ├── layout.tsx        fonts, metadata, shared header and footer
 ├── page.tsx          home
 ├── accepted/ services/ scale-report/ yard/ about/ pickup/
+├── api/pickup/       server route that forwards requests to n8n
 ├── not-found.tsx
 ├── sitemap.ts
 └── globals.css       design tokens and the few custom classes
 components/           sections, shared by the home page and the inner pages
 data/site.ts          every piece of copy and every figure on the site
+n8n/                  the workflow behind the pickup form
 public/images/        photographs
 ```
 
@@ -78,16 +84,29 @@ they carry the `h1`.
   the navigation, labelled form fields with errors tied to their inputs, real
   table markup for tabular data, and text contrast at WCAG AA.
 
+## The pickup form and its automation
+
+The form posts to `app/api/pickup/route.ts`, which validates the request again
+on the server and passes it to an n8n workflow. The workflow saves the lead,
+asks Gemini to rate its urgency and recommend a service and price, emails a
+confirmation to the customer and a briefing with a draft reply to the team,
+and reminds the team if nobody has answered after 24 hours. If the AI step
+fails, fixed rules take over and the lead still goes through.
+
+The stages, the lead record and the prompt are described in
+[n8n/README.md](n8n/README.md).
+
 ## Client and server
 
-Every page is pre-rendered to static HTML. Besides a few lines that mark
+Every page is pre-rendered to static HTML; the only server code is the pickup
+route. Besides a few lines that mark
 sections as visible and the current page in the navigation, three components
 run in the browser: `Lookup` (search state), `PickupForm` (validation state)
 and `ScaleTicket` (the ticket printer).
 
 ## Still to do for production
 
-- The pickup form has no backend: a valid submission is only confirmed on screen.
+- The confirmation email says the company is fictional. A real deployment would drop that notice and send from the company's domain.
 - The lookup list would come from the facility's real acceptance policy.
 
 ## Licensing and third-party content
