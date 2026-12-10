@@ -48,7 +48,7 @@ export default function Footer() {
               {hours.map((row) => (
                 <li key={row.days}>
                   {row.days}
-                  <span className="block font-mono text-sm text-muted">{row.time}</span>
+                  <span className="block tabular-nums text-sm text-muted">{row.time}</span>
                 </li>
               ))}
             </ul>

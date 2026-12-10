@@ -34,7 +34,7 @@ export default function Yard({ page = false }: { page?: boolean }) {
               </p>
               <p className="mt-2">
                 Scale house:{" "}
-                <a href={company.phoneHref} className="font-mono font-medium underline underline-offset-4">
+                <a href={company.phoneHref} className="tabular-nums font-medium underline underline-offset-4">
                   {company.phone}
                 </a>
               </p>
@@ -49,7 +49,7 @@ export default function Yard({ page = false }: { page?: boolean }) {
                   {hours.map((row) => (
                     <tr key={row.days} className="border-t border-line">
                       <th scope="row" className="py-3 pr-4 text-left font-normal">{row.days}</th>
-                      <td className="py-3 text-right font-mono text-sm font-medium">{row.time}</td>
+                      <td className="py-3 text-right tabular-nums text-sm font-medium">{row.time}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -63,7 +63,7 @@ export default function Yard({ page = false }: { page?: boolean }) {
                   {fees.map((row) => (
                     <tr key={row.item} className="border-t border-line">
                       <th scope="row" className="py-3 pr-4 text-left font-normal">{row.item}</th>
-                      <td className="py-3 text-right font-mono text-sm font-medium whitespace-nowrap">{row.fee}</td>
+                      <td className="py-3 text-right tabular-nums text-sm font-medium whitespace-nowrap">{row.fee}</td>
                     </tr>
                   ))}
                 </tbody>

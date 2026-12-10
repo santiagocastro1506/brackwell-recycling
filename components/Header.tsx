@@ -33,7 +33,7 @@ export default function Header() {
         />
 
         <div className="flex items-center gap-4">
-          <a href={company.phoneHref} className="hidden font-mono text-sm font-medium xl:block">
+          <a href={company.phoneHref} className="hidden tabular-nums text-sm font-medium xl:block">
             {company.phone}
           </a>
           <Link href="/pickup" className="btn btn-primary min-h-11! px-4! text-sm">

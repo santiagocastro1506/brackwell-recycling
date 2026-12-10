@@ -28,7 +28,7 @@ export default function YardStrip() {
               {hours.map((row) => (
                 <tr key={row.days} className="border-t border-line">
                   <th scope="row" className="py-3 pr-4 text-left font-normal">{row.days}</th>
-                  <td className="py-3 text-right font-mono text-sm font-medium">{row.time}</td>
+                  <td className="py-3 text-right tabular-nums text-sm font-medium">{row.time}</td>
                 </tr>
               ))}
             </tbody>

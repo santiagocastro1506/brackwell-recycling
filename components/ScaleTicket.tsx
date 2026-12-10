@@ -64,7 +64,7 @@ export default function ScaleTicket() {
     <div ref={root} className="fade-up" style={{ "--d": "350ms" } as React.CSSProperties}>
       <div className="printer" data-phase={phase}>
         <div className="printer-slot">
-          <span className="tag text-muted">Scale house · Printer 01</span>
+          <span className="tag text-muted">Scale house printer</span>
           <span className="printer-led" aria-hidden="true" />
         </div>
 
@@ -99,7 +99,7 @@ export default function ScaleTicket() {
           </article>
         </div>
       </div>
-      <p className="tag mt-3 text-center text-muted">Example tickets · You get one for every load</p>
+      <p className="mt-3 text-center text-sm text-muted">Example tickets. You get one for every load.</p>
     </div>
   );
 }

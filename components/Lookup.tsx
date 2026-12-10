@@ -40,7 +40,7 @@ function search(query: string): Material[] {
 function Result({ material }: { material: Material }) {
   const style = verdictStyle[material.verdict];
   return (
-    <li className={`settle border-l-4 p-5 ${style.box}`}>
+    <li className={`settle border p-5 ${style.box}`}>
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
         <h3 className="text-lg font-semibold">{material.name}</h3>
         <p className={`flex items-center gap-1.5 font-semibold ${style.text}`}>
@@ -122,7 +122,7 @@ export default function Lookup({ page = false }: { page?: boolean }) {
             )}
 
             {hasQuery && results.length === 0 && (
-              <p className="settle border-l-4 border-ink bg-surface p-5 leading-relaxed">
+              <p className="settle border border-line bg-surface p-5 leading-relaxed">
                 We don&rsquo;t have &ldquo;{query.trim()}&rdquo; on the list. Call the scale house on{" "}
                 <a href={company.phoneHref} className="font-semibold underline underline-offset-4">
                   {company.phone}

@@ -28,7 +28,7 @@ export default function ScaleReport({ page = false }: { page?: boolean }) {
 
         <div className="sheet mt-12 p-5 md:p-10" data-reveal="">
         <p className="tag flex flex-wrap justify-between gap-x-6 gap-y-1 pb-6 text-muted">
-          <span>Brackwell Recycling · Scale report</span>
+          <span>Scale report</span>
           <span>{report.month}</span>
         </p>
         <div className="overflow-x-auto">
@@ -48,10 +48,10 @@ export default function ScaleReport({ page = false }: { page?: boolean }) {
               {report.rows.map((row, index) => (
                 <tr key={row.material} className="border-b border-line align-middle transition-colors hover:bg-surface">
                   <th scope="row" className="py-4 pr-4 font-semibold">{row.material}</th>
-                  <td className="py-4 pr-4 font-mono text-sm text-muted">{row.grade}</td>
+                  <td className="py-4 pr-4 tabular-nums text-sm text-muted">{row.grade}</td>
                   <td className="py-4 pr-4">
                     <div className="flex items-center gap-3">
-                      <span className="w-14 shrink-0 text-right font-mono font-medium tabular-nums">{number(row.tons)}</span>
+                      <span className="w-14 shrink-0 text-right tabular-nums font-medium">{number(row.tons)}</span>
                       <span className="bar h-3 bg-plate" style={{ width: `${(row.tons / largest) * 100}%`, "--d": `${250 + index * 90}ms` } as React.CSSProperties} aria-hidden="true" />
                     </div>
                   </td>
@@ -60,10 +60,10 @@ export default function ScaleReport({ page = false }: { page?: boolean }) {
               ))}
               <tr className="border-b-2 border-ink align-middle">
                 <th scope="row" className="py-4 pr-4 font-semibold text-no">Residue</th>
-                <td className="py-4 pr-4 font-mono text-sm text-muted">Not recyclable</td>
+                <td className="py-4 pr-4 tabular-nums text-sm text-muted">Not recyclable</td>
                 <td className="py-4 pr-4">
                   <div className="flex items-center gap-3">
-                    <span className="w-14 shrink-0 text-right font-mono font-medium tabular-nums">{number(report.residue.tons)}</span>
+                    <span className="w-14 shrink-0 text-right tabular-nums font-medium">{number(report.residue.tons)}</span>
                     <span className="bar h-3 bg-no" style={{ width: `${(report.residue.tons / largest) * 100}%`, "--d": `${250 + report.rows.length * 90}ms` } as React.CSSProperties} aria-hidden="true" />
                   </div>
                 </td>

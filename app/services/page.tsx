@@ -41,12 +41,12 @@ export default function ServicesPage() {
                 <tbody>
                   {rollOffs.map((box) => (
                     <tr key={box.yards} className="border-b border-line">
-                      <th scope="row" className="py-4 pr-4 font-mono font-medium whitespace-nowrap">{box.yards} yd</th>
-                      <td className="py-4 pr-4 font-mono text-sm text-muted whitespace-nowrap">
+                      <th scope="row" className="py-4 pr-4 tabular-nums font-medium whitespace-nowrap">{box.yards} yd</th>
+                      <td className="py-4 pr-4 tabular-nums text-sm text-muted whitespace-nowrap">
                         {box.length} × {box.height} ft
                       </td>
                       <td className="py-4 pr-4">{box.holds}</td>
-                      <td className="py-4 text-right font-mono text-sm font-medium whitespace-nowrap">{box.included}</td>
+                      <td className="py-4 text-right tabular-nums text-sm font-medium whitespace-nowrap">{box.included}</td>
                     </tr>
                   ))}
                 </tbody>

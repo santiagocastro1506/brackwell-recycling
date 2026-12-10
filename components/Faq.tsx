@@ -9,7 +9,7 @@ export default function Faq() {
           <h2 className="display text-5xl md:text-6xl">Questions we get every week</h2>
           <p className="mt-5 leading-relaxed text-muted">
             Not on the list? The scale house picks up on{" "}
-            <a href={company.phoneHref} className="font-mono font-medium text-ink underline underline-offset-4">
+            <a href={company.phoneHref} className="tabular-nums font-medium text-ink underline underline-offset-4">
               {company.phone}
             </a>
             .

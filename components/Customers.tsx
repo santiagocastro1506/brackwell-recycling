@@ -15,7 +15,7 @@ export default function Customers() {
                 {item.results.map((result) => (
                   <div key={result.label} className="flex items-baseline justify-between gap-6 border-t border-line py-3">
                     <dt className="text-muted">{result.label}</dt>
-                    <dd className="font-mono text-sm font-medium whitespace-nowrap">{result.value}</dd>
+                    <dd className="tabular-nums text-sm font-medium whitespace-nowrap">{result.value}</dd>
                   </div>
                 ))}
               </dl>
@@ -28,7 +28,7 @@ export default function Customers() {
             &ldquo;{quote.text}&rdquo;
           </blockquote>
           <figcaption className="mt-5 text-muted">
-            <span className="font-semibold text-ink">{quote.name}</span> · {quote.role}
+            <span className="font-semibold text-ink">{quote.name}</span>, {quote.role}
           </figcaption>
         </figure>
       </div>

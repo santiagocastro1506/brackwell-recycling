@@ -110,7 +110,7 @@ export default function PickupForm({ page = false }: { page?: boolean }) {
             <div>
               <dt className="tag text-ink/60">Dispatch</dt>
               <dd className="mt-1">
-                <a href={company.phoneHref} className="font-mono text-xl font-medium underline-offset-4 hover:underline">
+                <a href={company.phoneHref} className="tabular-nums text-xl font-medium underline-offset-4 hover:underline">
                   {company.phone}
                 </a>
               </dd>
@@ -118,7 +118,7 @@ export default function PickupForm({ page = false }: { page?: boolean }) {
             <div>
               <dt className="tag text-ink/60">Email</dt>
               <dd className="mt-1">
-                <a href={`mailto:${company.email}`} className="font-mono text-lg underline-offset-4 hover:underline">
+                <a href={`mailto:${company.email}`} className="tabular-nums text-lg underline-offset-4 hover:underline">
                   {company.email}
                 </a>
               </dd>
@@ -132,7 +132,7 @@ export default function PickupForm({ page = false }: { page?: boolean }) {
 
         <div className="lg:col-span-6 lg:col-start-7" data-reveal="">
           {sent ? (
-            <div className="settle border-l-4 border-hivis bg-steel-soft p-6 md:p-8" role="status">
+            <div className="settle bg-steel-soft p-6 md:p-8" role="status">
               <h3 className="text-2xl font-semibold">Request received</h3>
               <p className="mt-3 leading-relaxed text-ink/85">
                 Thanks. We have the details for {sent.business}, and a route planner will call within
@@ -253,7 +253,7 @@ export default function PickupForm({ page = false }: { page?: boolean }) {
               </div>
 
               {failure && (
-                <p role="alert" className="border-l-4 border-[#ffb4a8] bg-steel-soft p-4 font-medium">
+                <p role="alert" className="border border-[#ffb4a8] bg-steel-soft p-4 font-medium">
                   {failure}
                 </p>
               )}

@@ -52,7 +52,7 @@ export default function ScaleReportPage() {
                   <th scope="col" className="py-3 text-right font-medium">Residue rate</th>
                 </tr>
               </thead>
-              <tbody className="font-mono text-sm tabular-nums">
+              <tbody className="tabular-nums text-sm">
                 {pastReports.map((row) => {
                   const received = row.sold + row.residue;
                   return (

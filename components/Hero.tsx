@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import ScaleTicket from "@/components/ScaleTicket";
-import { company } from "@/data/site";
 
 /* The tag wired to a bale before it leaves the building. Every figure in the
    scale report further down is a sum of tags like this one. */
@@ -19,16 +18,12 @@ export default function Hero() {
     <section className="overflow-x-clip pt-10 md:pt-16">
       <div className="wrap grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-8">
         <div className="lg:col-span-7">
-          <p className="tag fade-up text-muted">
-            Commercial recycling · Portland metro · Since {company.founded}
-          </p>
-
-          <h1 className="display mt-5 text-[clamp(3.25rem,10vw,8rem)]">
+          <h1 className="display text-[clamp(3rem,8.5vw,6.5rem)]">
             <span className="rise" style={delay(80)}>
-              <span>Every load weighed.</span>
+              <span>We weigh every load</span>
             </span>
             <span className="rise" style={delay(220)}>
-              <span>Every ton traced.</span>
+              <span>and publish where it goes</span>
             </span>
           </h1>
 
@@ -72,7 +67,7 @@ export default function Hero() {
               {baleTag.map((row) => (
                 <div key={row.label}>
                   <dt className="tag text-muted">{row.label}</dt>
-                  <dd className="mt-0.5 font-mono text-[0.9375rem] font-medium">{row.value}</dd>
+                  <dd className="mt-0.5 tabular-nums text-[0.9375rem] font-medium">{row.value}</dd>
                 </div>
               ))}
             </dl>

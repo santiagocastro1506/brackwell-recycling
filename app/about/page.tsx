@@ -42,7 +42,7 @@ export default function AboutPage() {
                 {about.facts.map((fact) => (
                   <div key={fact.label} className="flex items-baseline justify-between gap-6 border-t border-line py-3">
                     <dt className="text-muted">{fact.label}</dt>
-                    <dd className="font-mono text-sm font-medium whitespace-nowrap">{fact.value}</dd>
+                    <dd className="tabular-nums text-sm font-medium whitespace-nowrap">{fact.value}</dd>
                   </div>
                 ))}
               </dl>

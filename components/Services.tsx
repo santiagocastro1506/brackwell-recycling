@@ -50,10 +50,10 @@ function RollOffDiagram() {
             />
           ))}
           <circle cx={box.x + box.w - 12} cy={GROUND - 3} r="3" className="fill-paper stroke-ink" strokeWidth="1" />
-          <text x={box.x} y={GROUND + 18} className="fill-ink font-mono text-[11px] font-medium">
+          <text x={box.x} y={GROUND + 18} className="fill-ink tabular-nums text-[11px] font-medium">
             {box.yards} YD
           </text>
-          <text x={box.x + 44} y={GROUND + 18} className="fill-muted font-mono text-[9px]">
+          <text x={box.x + 44} y={GROUND + 18} className="fill-muted tabular-nums text-[9px]">
             {box.length}&prime; &times; {box.height}&prime;
           </text>
         </g>
@@ -90,7 +90,7 @@ export default function Services({ page = false }: { page?: boolean }) {
               <ul className="mt-4 grid gap-x-8 gap-y-2 text-sm sm:grid-cols-2">
                 {rollOffs.map((box) => (
                   <li key={box.yards} className="flex gap-3">
-                    <span className="w-12 shrink-0 font-mono font-medium">{box.yards} yd</span>
+                    <span className="w-12 shrink-0 tabular-nums font-medium">{box.yards} yd</span>
                     <span className="text-muted">{box.use}</span>
                   </li>
                 ))}

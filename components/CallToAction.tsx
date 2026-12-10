@@ -17,7 +17,7 @@ export default function CallToAction({
               <Link href="/pickup" className="btn btn-primary">
                 Request a pickup
               </Link>
-              <a href={company.phoneHref} className="font-mono font-medium underline underline-offset-4">
+              <a href={company.phoneHref} className="tabular-nums font-medium underline underline-offset-4">
                 {company.phone}
               </a>
             </div>

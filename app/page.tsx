@@ -1,4 +1,3 @@
-import Belt from "@/components/Belt";
 import CallToAction from "@/components/CallToAction";
 import Customers from "@/components/Customers";
 import Hero from "@/components/Hero";
@@ -12,7 +11,6 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <Belt />
       <Lookup />
       <Services />
       <Process />

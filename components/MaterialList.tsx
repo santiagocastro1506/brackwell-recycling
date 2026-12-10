@@ -17,7 +17,7 @@ export default function MaterialList() {
             <div key={verdict} className="mt-12 grid gap-x-8 gap-y-4 lg:grid-cols-12" data-reveal="">
               <h3 className={`text-xl font-semibold lg:col-span-3 ${tone[verdict]}`}>
                 {verdictLabel[verdict]}
-                <span className="ml-2 font-mono text-sm font-normal text-muted">{rows.length}</span>
+                <span className="ml-2 tabular-nums text-sm font-normal text-muted">{rows.length}</span>
               </h3>
               <dl className="border-b border-line lg:col-span-9">
                 {rows.map((material) => (

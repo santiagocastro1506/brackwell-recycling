@@ -61,12 +61,14 @@ body {
   letter-spacing: 0.005em;
 }
 
-/* Small labels set in the same face as scale tickets and bale tags. */
+/* Small labels in the heading face, like the lettering stencilled on containers.
+   The typewriter face is kept for the printed scale ticket and reference codes. */
 .tag {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.06em;
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
 }
 
@@ -273,26 +275,6 @@ details[open] .faq-mark {
   color: var(--color-ink);
 }
 
-/* The belt: last month's material moving past, as on the sort line. */
-.belt {
-  overflow: hidden;
-  border-block: 1px solid var(--color-line);
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-}
-.belt-track {
-  display: flex;
-  width: max-content;
-  animation: belt 60s linear infinite;
-}
-.belt:hover .belt-track {
-  animation-play-state: paused;
-}
-@keyframes belt {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
 /* Route line beside the numbered steps: it fills as you read down the list. */
 .route {
   position: relative;
@@ -449,8 +431,5 @@ details[open] .faq-mark {
     transition-duration: 0.01ms !important;
     animation-delay: 0ms !important;
     transition-delay: 0ms !important;
-  }
-  .belt-track {
-    animation: none;
   }
 }
