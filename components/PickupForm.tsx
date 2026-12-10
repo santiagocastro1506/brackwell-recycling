@@ -3,7 +3,7 @@
 import { useRef, useState, type FormEvent } from "react";
 import { company, formMaterials, formServices } from "@/data/site";
 
-type Errors = Partial<Record<"business" | "contact" | "email" | "address" | "materials", string>>;
+type Errors = Partial<Record<"business" | "contact" | "email" | "address" | "materials" | "otherMaterial", string>>;
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -15,7 +15,9 @@ function validate(data: FormData): Errors {
   if (!text("contact")) errors.contact = "Enter the name of the person we should ask for.";
   if (!emailPattern.test(text("email"))) errors.email = "Enter an email address, like name@company.com.";
   if (!text("address")) errors.address = "Enter the address where we would collect.";
-  if (data.getAll("materials").length === 0) errors.materials = "Choose at least one material.";
+  const other = data.has("other");
+  if (data.getAll("materials").length === 0 && !other) errors.materials = "Choose at least one material.";
+  if (other && !text("otherMaterial")) errors.otherMaterial = "Tell us what the other material is.";
 
   return errors;
 }
@@ -35,6 +37,7 @@ export default function PickupForm({ page = false }: { page?: boolean }) {
   const [sent, setSent] = useState<{ business: string; leadId: string } | null>(null);
   const [sending, setSending] = useState(false);
   const [failure, setFailure] = useState<string | null>(null);
+  const [other, setOther] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
 
   /* The request goes to /api/pickup, which hands it to the n8n workflow that
@@ -65,7 +68,11 @@ export default function PickupForm({ page = false }: { page?: boolean }) {
           email: field("email"),
           phone: field("phone"),
           address: field("address"),
-          materials: data.getAll("materials").map(String),
+          // A material that is not on the list travels with the rest, labelled as such.
+          materials: [
+            ...data.getAll("materials").map(String),
+            ...(data.has("other") ? [`Other: ${field("otherMaterial")}`] : []),
+          ],
           service: field("service"),
           notes: field("notes"),
           website: field("website"),
@@ -142,6 +149,7 @@ export default function PickupForm({ page = false }: { page?: boolean }) {
                 type="button"
                 onClick={() => {
                   setSent(null);
+                  setOther(false);
                   formRef.current?.reset();
                 }}
                 className="mt-6 font-semibold underline underline-offset-4"
@@ -193,8 +201,33 @@ export default function PickupForm({ page = false }: { page?: boolean }) {
                       {material}
                     </label>
                   ))}
+                  <label className="flex items-center gap-3">
+                    <input
+                      type="checkbox"
+                      name="other"
+                      checked={other}
+                      onChange={(event) => setOther(event.target.checked)}
+                      className="h-5 w-5 accent-hivis"
+                    />
+                    Something else
+                  </label>
                 </div>
                 <FieldError id="materials-error" message={errors.materials} />
+                {other && (
+                  <div className="mt-4">
+                    <label htmlFor="otherMaterial" className="font-semibold">What is it?</label>
+                    <input
+                      id="otherMaterial"
+                      name="otherMaterial"
+                      maxLength={80}
+                      className="field mt-1.5"
+                      placeholder="Wood pallets, polystyrene, textiles"
+                      aria-invalid={!!errors.otherMaterial}
+                      aria-describedby={describe("otherMaterial")}
+                    />
+                    <FieldError id="otherMaterial-error" message={errors.otherMaterial} />
+                  </div>
+                )}
               </fieldset>
 
               <div>

@@ -20,7 +20,7 @@ export async function POST(request: Request) {
   }
 
   const materials = Array.isArray(body.materials)
-    ? body.materials.filter((item): item is string => typeof item === "string").slice(0, 8)
+    ? body.materials.map((item) => text(item, 100)).filter(Boolean).slice(0, 9)
     : [];
 
   const lead = {
